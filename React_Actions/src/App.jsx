@@ -10,7 +10,7 @@ function App() {
   return (
     <>
       <div>
-        Nishu is back!! Here!!
+        Nishu is back!! Here!! Infront of you!!
       </div>
     </>
   )
