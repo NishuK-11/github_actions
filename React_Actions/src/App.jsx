@@ -6,7 +6,7 @@ function App() {
 
   return (
     <div>
-      <h1>React Counter App</h1>
+      <h1>React Counter App is here!!</h1>
 
       <h2>Count: {count}</h2>
 
