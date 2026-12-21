@@ -114,4 +114,4 @@ jobs:
           node-version: 20
 
       - name: Deploy to Vercel
-        run: npx vercel --prod --yes --token="${{ secrets.React_Actions }}"
+        run: npx vercel --prod --yes --token="${{ secrets.VERCEL_SECRET  }}"
