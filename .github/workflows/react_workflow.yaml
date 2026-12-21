@@ -2,7 +2,7 @@ name: "react_workflow"
 'on': 
   push:
     paths: 
-      - 'github_actions/React_Actions/**' 
+      - 'React_Actions/**' 
 
 jobs:
   first-job:
