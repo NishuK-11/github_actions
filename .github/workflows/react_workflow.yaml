@@ -1,13 +1,15 @@
 
-name: react_workflow
+name: React Testing Workflow
 
 on:
   push:
+    branches:
+      - main
     paths:
       - 'React_Actions/**'
 
 jobs:
-  first-job:
+  test:
     runs-on: ubuntu-latest
 
     defaults:
@@ -15,16 +17,28 @@ jobs:
         working-directory: React_Actions
 
     steps:
-      - name: Checkout
+      - name: Checkout code
         uses: actions/checkout@v4
 
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version: 22
+          cache: npm
+          cache-dependency-path: React_Actions/package-lock.json
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
-      - name: Make React build
+      - name: Run test cases
+        run: npm run test
+
+      - name: Build React app
         run: npm run build
+
+      - name: Create artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: react-build
+          path: React_Actions/dist/
+          retention-days: 7
