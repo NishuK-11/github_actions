@@ -11,7 +11,7 @@ function App() {
       <h2>Count: {count}</h2>
 
       <button onClick={() => setCount(count + 1)}>
-        Increment
+        Increment now
       </button>
 
       <button onClick={() => setCount(count - 1)}>
