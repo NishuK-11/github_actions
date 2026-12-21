@@ -1,4 +1,4 @@
-name: sequential_job 
+name: workflow k baad mei aayega  
 on:
   workflow_run:
     workflows: [mywrokflow]
