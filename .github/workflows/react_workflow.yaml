@@ -15,7 +15,7 @@ jobs:
           cache: npm 
 
       - name: install dependencies 
-        run: npm ci 
+        run: npm install 
 
       - name: make react build 
         run: npm run build 
