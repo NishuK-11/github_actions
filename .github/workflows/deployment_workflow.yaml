@@ -1,9 +1,12 @@
-
-name: CI/CD Pipeline
+name: React Testing Workflow
 
 on:
   push:
-  pull_request:
+    branches:
+      - main
+    paths:
+      - 'React_Actions/**'
+      - '.github/workflows/**'
 
 jobs:
 
