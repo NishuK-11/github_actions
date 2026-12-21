@@ -1,0 +1,39 @@
+name: sequential_job 
+on:
+  workflow_run:
+    workflows: [mywrokflow]
+    types:
+      -  completed 
+
+jobs:
+  validate-html:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check HTML file exists
+        run: test -f index.html
+
+  validate-script:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check script file exists
+        run: test -f script.js
+
+  validate-code-correct:
+    needs: [validate-html, validate-script]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate HTML code
+        run: npx --yes html-validate index.html
+
+      - name: Validate JavaScript code
+        run: node --check script.js
+
