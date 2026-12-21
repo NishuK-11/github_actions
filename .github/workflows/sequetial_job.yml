@@ -1,0 +1,23 @@
+name: inspect_sequencial_jobs
+'on': 
+  push:
+jobs: 
+  validate-html:
+    runs-on: ubuntu-latest
+    steps:
+    - name: inspect html file 
+      run: node -f index.html 
+
+  validate-script:
+    runs-on: ubuntu-latest
+    steps:
+    - name: inspect script file
+      run: node -f script.js 
+
+  validate_code_correct:
+      needs: [validate-html , validate-script]
+      runs-on: ubuntu-latest 
+      steps: 
+      - name: inspect whether html and script is valid 
+        uses: actions/checkout@v4
+        run: node --check script.js 
