@@ -33,7 +33,7 @@ jobs:
       - name: Install Dependencies
         run: npm ci
 
-      - name: Lint
+      - name: Run Lint
         run: npm run lint
 
 
@@ -86,7 +86,7 @@ jobs:
       - name: Install Dependencies
         run: npm ci
 
-      - name: Build
+      - name: Run Build
         run: npm run build
 
 
@@ -100,9 +100,18 @@ jobs:
       run:
         working-directory: ./React_Actions
 
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
 
       - name: Deploy to Vercel
         run: npx vercel --prod --yes --token="${{ secrets.React_Actions }}"
