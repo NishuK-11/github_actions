@@ -2,12 +2,12 @@ name: mywrokflow
 on: push
 jobs:
   job1:
-    runs-on:ubuntu-latest
+    runs-on: ubuntu-latest
     steps:
       - name: "nishu_first_step"
         run: echo "nishu took the first step"
   job2:
-    runs-on:ubuntu-latest
+    runs-on: ubuntu-latest
     steps:
       - name: "second"
         run: echo "nishu took the second step"
