@@ -6,12 +6,12 @@ function App() {
 
   return (
     <div>
-      <h1>React Counter App is here!!!!</h1>
+      <h1>React Counter App</h1>
 
       <h2>Count: {count}</h2>
 
       <button onClick={() => setCount(count + 1)}>
-        Increment now
+        Increment
       </button>
 
       <button onClick={() => setCount(count - 1)}>
