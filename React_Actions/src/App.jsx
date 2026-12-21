@@ -8,6 +8,7 @@ function App() {
     <div>
       <h1>React Counter App</h1>
 
+
       <h2>Count: {count}</h2>
 
       <button onClick={() => setCount(count + 1)}>
